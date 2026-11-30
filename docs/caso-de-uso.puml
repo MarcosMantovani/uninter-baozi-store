@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam dpi 180
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Usuário da API" as U
+
+rectangle "API REST - Baozi Store" {
+  package "Cliente" {
+    usecase "Criar cliente\nPOST /clientes" as C1
+    usecase "Listar clientes\nGET /clientes" as C2
+    usecase "Consultar cliente por ID\nGET /clientes/{id}" as C3
+    usecase "Apagar cliente\nDELETE /clientes/{id}" as C4
+  }
+  package "Produto" {
+    usecase "Criar produto\nPOST /produtos" as P1
+    usecase "Listar produtos\nGET /produtos" as P2
+    usecase "Consultar produto por ID\nGET /produtos/{id}" as P3
+    usecase "Apagar produto\nDELETE /produtos/{id}" as P4
+  }
+  package "Pedido" {
+    usecase "Criar pedido\nPOST /pedidos" as O1
+    usecase "Listar pedidos\nGET /pedidos" as O2
+    usecase "Consultar pedido por ID\nGET /pedidos/{id}" as O3
+    usecase "Apagar pedido\nDELETE /pedidos/{id}" as O4
+  }
+}
+
+U -- C1
+U -- C2
+U -- C3
+U -- C4
+U -- P1
+U -- P2
+U -- P3
+U -- P4
+U -- O1
+U -- O2
+U -- O3
+U -- O4
+@enduml
